@@ -34,6 +34,7 @@
       this.fireOriginY = 0;
 
       // DOM Elements
+      this.joyHint = document.getElementById('joy-hint');
       this.joyBase = document.getElementById('move-joy-base');
       this.joyKnob = document.getElementById('move-joy-knob');
       this.fireZone = document.getElementById('fire-stick-zone');
@@ -100,7 +101,7 @@
         if (e.target.closest('button, input, .overlay, .fire-stick-zone, .weapon-btn, .weapon-dock')) return;
         for (let i = 0; i < e.changedTouches.length; i++) {
           const touch = e.changedTouches[i];
-          if (this.moveTouchId === null && touch.clientX < window.innerWidth * 0.65) {
+          if (this.moveTouchId === null && touch.clientX < window.innerWidth * 0.52) {
             this.moveTouchId = touch.identifier;
             this.moveOriginX = touch.clientX;
             this.moveOriginY = touch.clientY;
@@ -110,6 +111,7 @@
             this.joyBase.style.top = `${this.moveOriginY}px`;
             this.joyKnob.style.transform = 'translate(0px, 0px)';
             this.joyBase.classList.remove('hidden');
+            if (this.joyHint) this.joyHint.classList.add('active');
           }
         }
       }, { passive: true });
@@ -144,6 +146,7 @@
             this.moveVecY = 0;
             this.joyBase.classList.add('hidden');
             this.joyKnob.style.transform = 'translate(0px, 0px)';
+            if (this.joyHint) this.joyHint.classList.remove('active');
           }
           if (tid === this.fireTouchId) {
             this.fireTouchId = null;
