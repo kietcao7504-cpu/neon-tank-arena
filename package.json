@@ -1,0 +1,19 @@
+{
+  "name": "neon-tank-arena",
+  "version": "1.0.0",
+  "description": "NEON TANK — Chiến Đội Lớp Học: Real-time 40-player Co-op Neon Sci-Fi tank shooter with Render deploy & Teacher QR Dashboard",
+  "type": "commonjs",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node test/load-test.js"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  },
+  "license": "MIT"
+}
