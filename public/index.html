@@ -72,7 +72,7 @@
           </span>
         </div>
         <p class="guide-text">
-          📱 <b>Điện thoại:</b> Joystick trái chạy • Giữ nút phải tự ngắm bắn • Kéo nhẹ để ngắm tay<br />
+          📱 <b>Điện thoại:</b> Joystick trái chạy • Nút bắn góc phải + 3 nút đổi súng vòng cung xung quanh (kiểu Liên Quân)<br />
           💻 <b>Máy tính:</b> WASD di chuyển • Chuột ngắm &amp; bắn • Phím 1 / 2 / 3 đổi đạn
         </p>
       </div>
@@ -130,62 +130,68 @@
 
     <!-- Touch / Weapon Controls Layer -->
     <div id="touch-layer" class="touch-layer">
+      <!-- Static Left-Thumb Pad Guide (Mobile only, fades when dragging) -->
+      <div id="joy-hint" class="joy-hint" aria-hidden="true">
+        <div class="joy-hint-dot"></div>
+      </div>
+
       <!-- Dynamic Left Joystick Visual -->
       <div id="move-joy-base" class="joy-base hidden">
         <div id="move-joy-knob" class="joy-knob"></div>
       </div>
 
-      <!-- Bottom Center: Weapon Selector Dock -->
-      <div id="weapon-dock" class="weapon-dock" role="group" aria-label="Chọn loại đạn">
-        <button type="button" class="weapon-btn active" data-w="0" title="Liên thanh (Phím 1)">
-          <span class="w-key">1</span>
-          <svg class="w-svg" viewBox="0 0 36 36" aria-hidden="true">
-            <rect x="4" y="9" width="15" height="6" rx="2.5" fill="currentColor" opacity="0.4"/>
-            <rect x="4" y="21" width="15" height="6" rx="2.5" fill="currentColor" opacity="0.4"/>
-            <rect x="6" y="10.5" width="12" height="3" rx="1.5" fill="currentColor"/>
-            <rect x="6" y="22.5" width="12" height="3" rx="1.5" fill="currentColor"/>
-            <rect x="21" y="9.8" width="11" height="4.4" rx="2.2" fill="#e8ffff"/>
-            <rect x="20" y="21.8" width="12" height="4.4" rx="2.2" fill="#e8ffff"/>
-            <rect x="11" y="16.4" width="14" height="3.2" rx="1.6" fill="currentColor" opacity="0.75"/>
-          </svg>
-          <span class="w-label">Liên thanh</span>
-          <span class="w-pips" aria-label="Cấp nâng cấp"><i></i><i></i><i></i></span>
-        </button>
-
-        <button type="button" class="weapon-btn" data-w="1" title="Chùm tia (Phím 2)">
-          <span class="w-key">2</span>
-          <svg class="w-svg" viewBox="0 0 36 36" aria-hidden="true">
-            <path d="M4 12.5l10.5 3v5L4 23.5v-11z" fill="currentColor" opacity="0.42"/>
-            <path d="M5.5 14l8 2v4l-8 2v-8z" fill="currentColor"/>
-            <circle cx="14.5" cy="18" r="3.4" fill="#fff7d6"/>
-            <line x1="18.5" y1="18" x2="31.5" y2="18" stroke="#fff7d6" stroke-width="3.2" stroke-linecap="round"/>
-            <line x1="17.5" y1="13.5" x2="29" y2="6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-            <line x1="17.5" y1="22.5" x2="29" y2="29.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-            <circle cx="31" cy="18" r="2.2" fill="#fff"/>
-            <circle cx="29" cy="6.5" r="2" fill="currentColor"/>
-            <circle cx="29" cy="29.5" r="2" fill="currentColor"/>
-          </svg>
-          <span class="w-label">Chùm tia</span>
-          <span class="w-pips" aria-label="Cấp nâng cấp"><i></i><i></i><i></i></span>
-        </button>
-
-        <button type="button" class="weapon-btn" data-w="2" title="Đại bác (Phím 3)">
-          <span class="w-key">3</span>
-          <svg class="w-svg" viewBox="0 0 36 36" aria-hidden="true">
-            <circle cx="26" cy="18" r="7.5" fill="currentColor" opacity="0.24"/>
-            <path d="M12.5 18L4.5 13l2.2 5-2.2 5 8-5z" fill="#ffd166"/>
-            <path d="M14 13.5l-3.5-5.5h5.2l3.8 5.5zM14 22.5l-3.5 5.5h5.2l3.8-5.5z" fill="currentColor" opacity="0.72"/>
-            <path d="M11.5 13.2h11.5c5.2 0 9.5 2.4 9.5 4.8s-4.3 4.8-9.5 4.8H11.5v-9.6z" fill="currentColor"/>
-            <rect x="14.5" y="16" width="8.5" height="4" rx="2" fill="#ffe6f3"/>
-            <circle cx="26.5" cy="18" r="2.4" fill="#fff"/>
-          </svg>
-          <span class="w-label">Đại bác</span>
-          <span class="w-pips" aria-label="Cấp nâng cấp"><i></i><i></i><i></i></span>
-        </button>
-      </div>
-
-      <!-- Right Side: Brawl Stars Aim/Fire Stick -->
+      <!-- Right Action Cluster: Fire Stick + Radial Weapon Arc (Mobile Liên Quân style) / Bottom-Center Dock (Desktop) -->
       <div class="action-cluster">
+        <div class="skill-arc-ring" aria-hidden="true"></div>
+
+        <div id="weapon-dock" class="weapon-dock" role="group" aria-label="Chọn loại đạn">
+          <button type="button" class="weapon-btn active" data-w="0" title="Liên thanh (Phím 1)">
+            <span class="w-key">1</span>
+            <svg class="w-svg" viewBox="0 0 36 36" aria-hidden="true">
+              <rect x="4" y="9" width="15" height="6" rx="2.5" fill="currentColor" opacity="0.4"/>
+              <rect x="4" y="21" width="15" height="6" rx="2.5" fill="currentColor" opacity="0.4"/>
+              <rect x="6" y="10.5" width="12" height="3" rx="1.5" fill="currentColor"/>
+              <rect x="6" y="22.5" width="12" height="3" rx="1.5" fill="currentColor"/>
+              <rect x="21" y="9.8" width="11" height="4.4" rx="2.2" fill="#e8ffff"/>
+              <rect x="20" y="21.8" width="12" height="4.4" rx="2.2" fill="#e8ffff"/>
+              <rect x="11" y="16.4" width="14" height="3.2" rx="1.6" fill="currentColor" opacity="0.75"/>
+            </svg>
+            <span class="w-label">Liên thanh</span>
+            <span class="w-pips" aria-label="Cấp nâng cấp"><i></i><i></i><i></i></span>
+          </button>
+
+          <button type="button" class="weapon-btn" data-w="1" title="Chùm tia (Phím 2)">
+            <span class="w-key">2</span>
+            <svg class="w-svg" viewBox="0 0 36 36" aria-hidden="true">
+              <path d="M4 12.5l10.5 3v5L4 23.5v-11z" fill="currentColor" opacity="0.42"/>
+              <path d="M5.5 14l8 2v4l-8 2v-8z" fill="currentColor"/>
+              <circle cx="14.5" cy="18" r="3.4" fill="#fff7d6"/>
+              <line x1="18.5" y1="18" x2="31.5" y2="18" stroke="#fff7d6" stroke-width="3.2" stroke-linecap="round"/>
+              <line x1="17.5" y1="13.5" x2="29" y2="6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <line x1="17.5" y1="22.5" x2="29" y2="29.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="31" cy="18" r="2.2" fill="#fff"/>
+              <circle cx="29" cy="6.5" r="2" fill="currentColor"/>
+              <circle cx="29" cy="29.5" r="2" fill="currentColor"/>
+            </svg>
+            <span class="w-label">Chùm tia</span>
+            <span class="w-pips" aria-label="Cấp nâng cấp"><i></i><i></i><i></i></span>
+          </button>
+
+          <button type="button" class="weapon-btn" data-w="2" title="Đại bác (Phím 3)">
+            <span class="w-key">3</span>
+            <svg class="w-svg" viewBox="0 0 36 36" aria-hidden="true">
+              <circle cx="26" cy="18" r="7.5" fill="currentColor" opacity="0.24"/>
+              <path d="M12.5 18L4.5 13l2.2 5-2.2 5 8-5z" fill="#ffd166"/>
+              <path d="M14 13.5l-3.5-5.5h5.2l3.8 5.5zM14 22.5l-3.5 5.5h5.2l3.8-5.5z" fill="currentColor" opacity="0.72"/>
+              <path d="M11.5 13.2h11.5c5.2 0 9.5 2.4 9.5 4.8s-4.3 4.8-9.5 4.8H11.5v-9.6z" fill="currentColor"/>
+              <rect x="14.5" y="16" width="8.5" height="4" rx="2" fill="#ffe6f3"/>
+              <circle cx="26.5" cy="18" r="2.4" fill="#fff"/>
+            </svg>
+            <span class="w-label">Đại bác</span>
+            <span class="w-pips" aria-label="Cấp nâng cấp"><i></i><i></i><i></i></span>
+          </button>
+        </div>
+
         <div id="fire-stick-zone" class="fire-stick-zone" aria-label="Giữ để bắn tự động hoặc kéo để ngắm">
           <div class="fire-ring"></div>
           <div id="fire-knob" class="fire-knob">
