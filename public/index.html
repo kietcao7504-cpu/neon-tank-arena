@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/style.css?v=3" />
 </head>
 <body>
   <!-- Live Arena Canvas -->
@@ -18,26 +18,28 @@
   <!-- Join / Welcome Overlay -->
   <div id="join-screen" class="overlay active">
     <div class="join-card glass-neon">
-      <div class="logo-badge">CO-OP • 40 MÁY • NEON SCI-FI</div>
-      <h1 class="game-title">
-        <span class="neon-cyan">NEON</span> <span class="neon-pink">TANK</span>
-      </h1>
-      <p class="game-subtitle">Chiến Đội Lớp Học — 3 Đợt Quái &amp; Siêu Boss</p>
+      <div class="join-main">
+        <div class="logo-badge">CO-OP • 40 MÁY • NEON SCI-FI</div>
+        <h1 class="game-title">
+          <span class="neon-cyan">NEON</span> <span class="neon-pink">TANK</span>
+        </h1>
+        <p class="game-subtitle">Chiến Đội Lớp Học — 3 Đợt Quái &amp; Siêu Boss</p>
 
-      <form id="join-form" class="join-form" autocomplete="off">
-        <label class="field-label" for="player-name">Tên chiến binh của bạn (tùy chọn)</label>
-        <input
-          id="player-name"
-          type="text"
-          maxlength="18"
-          placeholder="Bỏ trống để lấy tên ngẫu nhiên..."
-          enterkeyhint="go"
-        />
-        <button id="join-btn" type="submit" class="btn-primary">
-          <span>VÀO CHIẾN NGAY</span>
-          <span class="btn-arrow">→</span>
-        </button>
-      </form>
+        <form id="join-form" class="join-form" autocomplete="off">
+          <label class="field-label" for="player-name">Tên chiến binh của bạn (tùy chọn)</label>
+          <input
+            id="player-name"
+            type="text"
+            maxlength="18"
+            placeholder="Bỏ trống để lấy tên ngẫu nhiên..."
+            enterkeyhint="go"
+          />
+          <button id="join-btn" type="submit" class="btn-primary">
+            <span>VÀO CHIẾN NGAY</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </form>
+      </div>
 
       <div class="quick-guide">
         <div class="guide-row">
@@ -235,9 +237,9 @@
     </div>
   </div>
 
-  <script src="/js/sound.js"></script>
-  <script src="/js/renderer.js"></script>
-  <script src="/js/controls.js"></script>
-  <script src="/js/client.js"></script>
+  <script src="/js/sound.js?v=3"></script>
+  <script src="/js/renderer.js?v=3"></script>
+  <script src="/js/controls.js?v=3"></script>
+  <script src="/js/client.js?v=3"></script>
 </body>
 </html>

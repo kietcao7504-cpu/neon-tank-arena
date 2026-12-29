@@ -953,24 +953,31 @@ html, body {
 
   .action-cluster {
     position: fixed;
-    right: max(10px, env(safe-area-inset-right));
-    bottom: max(12px, env(safe-area-inset-bottom));
-    width: 224px;
-    height: 224px;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: 176px;
+    height: 176px;
     pointer-events: none;
+  }
+
+  .skill-arc-ring {
+    right: -34px;
+    bottom: -34px;
+    width: 172px;
+    height: 172px;
   }
 
   .fire-stick-zone {
     position: absolute;
     right: 6px;
     bottom: 6px;
-    width: 94px;
-    height: 94px;
+    width: 92px;
+    height: 92px;
   }
 
   .fire-knob {
-    width: 66px;
-    height: 66px;
+    width: 64px;
+    height: 64px;
   }
 
   .weapon-dock {
@@ -990,8 +997,8 @@ html, body {
 
   .weapon-btn {
     position: absolute;
-    width: 62px;
-    height: 62px;
+    width: 56px;
+    height: 56px;
     min-width: 0;
     min-height: 0;
     padding: 0;
@@ -1003,15 +1010,15 @@ html, body {
     pointer-events: auto;
   }
 
-  .weapon-btn[data-w="0"] { right: 132px; bottom: 29px; }
-  .weapon-btn[data-w="1"] { right: 100px; bottom: 100px; }
-  .weapon-btn[data-w="2"] { right: 29px; bottom: 132px; }
+  .weapon-btn[data-w="0"] { right: 109px; bottom: 18px; }
+  .weapon-btn[data-w="1"] { right: 85px; bottom: 85px; }
+  .weapon-btn[data-w="2"] { right: 18px; bottom: 109px; }
 
   .weapon-btn .w-key { display: none; }
 
   .weapon-btn .w-svg {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     margin-top: -3px;
   }
 
@@ -1021,16 +1028,16 @@ html, body {
   }
 
   .weapon-btn .w-pips i {
-    width: 9px;
-    height: 3.5px;
+    width: 8.5px;
+    height: 3px;
   }
 
   .weapon-btn .w-label {
     position: absolute;
-    bottom: -14px;
+    bottom: -13px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 8.5px;
+    font-size: 8px;
     font-weight: 800;
     color: rgba(235, 245, 255, 0.92);
     text-shadow: 0 1px 4px #000, 0 0 6px #000;
@@ -1086,84 +1093,159 @@ html, body {
     height: 36px;
   }
   .action-cluster {
-    right: max(6px, env(safe-area-inset-right));
+    right: max(8px, env(safe-area-inset-right));
     bottom: max(10px, env(safe-area-inset-bottom));
-    width: 208px;
-    height: 208px;
+    width: 164px;
+    height: 164px;
   }
   .skill-arc-ring {
-    right: -52px;
-    bottom: -52px;
-    width: 202px;
-    height: 202px;
+    right: -32px;
+    bottom: -32px;
+    width: 160px;
+    height: 160px;
   }
   .fire-stick-zone {
-    width: 86px;
-    height: 86px;
+    width: 84px;
+    height: 84px;
     right: 6px;
     bottom: 6px;
   }
   .fire-knob {
-    width: 60px;
-    height: 60px;
+    width: 58px;
+    height: 58px;
     font-size: 13px;
-  }
-  .weapon-btn {
-    width: 56px;
-    height: 56px;
-  }
-  .weapon-btn[data-w="0"] { right: 122px; bottom: 25px; }
-  .weapon-btn[data-w="1"] { right: 93px; bottom: 93px; }
-  .weapon-btn[data-w="2"] { right: 25px; bottom: 122px; }
-  .weapon-btn .w-svg { width: 23px; height: 23px; }
-  .weapon-btn .w-label { font-size: 8px; bottom: -13px; }
-}
-
-/* Landscape phone tuning */
-@media (max-height: 460px) and (orientation: landscape) {
-  .joy-hint {
-    left: max(18px, env(safe-area-inset-left));
-    bottom: max(14px, env(safe-area-inset-bottom));
-    width: 86px;
-    height: 86px;
-  }
-  .joy-hint-dot { width: 34px; height: 34px; }
-  .action-cluster {
-    right: max(10px, env(safe-area-inset-right));
-    bottom: max(8px, env(safe-area-inset-bottom));
-    width: 196px;
-    height: 196px;
-  }
-  .skill-arc-ring {
-    right: -50px;
-    bottom: -50px;
-    width: 192px;
-    height: 192px;
-  }
-  .fire-stick-zone {
-    width: 80px;
-    height: 80px;
-    right: 6px;
-    bottom: 6px;
-  }
-  .fire-knob {
-    width: 56px;
-    height: 56px;
-    font-size: 12px;
   }
   .weapon-btn {
     width: 52px;
     height: 52px;
   }
-  .weapon-btn[data-w="0"] { right: 114px; bottom: 23px; }
-  .weapon-btn[data-w="1"] { right: 86px; bottom: 86px; }
-  .weapon-btn[data-w="2"] { right: 23px; bottom: 114px; }
+  .weapon-btn[data-w="0"] { right: 101px; bottom: 16px; }
+  .weapon-btn[data-w="1"] { right: 78px; bottom: 78px; }
+  .weapon-btn[data-w="2"] { right: 16px; bottom: 101px; }
   .weapon-btn .w-svg { width: 22px; height: 22px; }
-  .weapon-btn .w-pips i { width: 8px; height: 3px; }
+  .weapon-btn .w-pips i { width: 7.5px; height: 3px; }
   .weapon-btn .w-label { font-size: 7.5px; bottom: -12px; }
-  .hud-top { top: 6px; }
-  .join-card { padding: 16px 20px; max-width: 480px; }
-  .game-title { font-size: 30px; }
-  .game-subtitle { margin-bottom: 10px; }
-  .quick-guide { margin-top: 10px; padding-top: 10px; }
+}
+
+/* Dedicated phone landscape tuning (covers all modern phones in landscape <=540px tall) */
+@media (orientation: landscape) and (max-height: 540px) {
+  .overlay {
+    padding: 8px 16px;
+    align-items: center;
+  }
+
+  /* Slim 3-column single-row top HUD */
+  .hud-top {
+    top: max(6px, env(safe-area-inset-top));
+    left: max(14px, env(safe-area-inset-left));
+    right: max(14px, env(safe-area-inset-right));
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: none;
+    gap: 6px;
+  }
+  .hud-left-stack, .hud-center-stack, .hud-right-stack { grid-area: auto; }
+  .hud-pill {
+    padding: 4px 9px;
+    font-size: 11px;
+  }
+  .player-bars { width: 124px; }
+  .bar-track { height: 12px; }
+  .bar-label { font-size: 8.5px; }
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  .boss-bar-wrap {
+    padding: 3px 8px;
+    max-width: 300px;
+  }
+  .boss-name-row { font-size: 9px; margin-bottom: 2px; }
+  .boss-bar-track { height: 7px; }
+
+  /* Tight Liên Quân controls snug in bottom corners */
+  .joy-hint {
+    left: max(22px, env(safe-area-inset-left));
+    bottom: max(14px, env(safe-area-inset-bottom));
+    width: 84px;
+    height: 84px;
+  }
+  .joy-hint-dot { width: 34px; height: 34px; }
+  .action-cluster {
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: 152px;
+    height: 152px;
+  }
+  .skill-arc-ring {
+    right: -29px;
+    bottom: -29px;
+    width: 148px;
+    height: 148px;
+  }
+  .fire-stick-zone {
+    width: 78px;
+    height: 78px;
+    right: 6px;
+    bottom: 6px;
+  }
+  .fire-knob {
+    width: 54px;
+    height: 54px;
+    font-size: 11.5px;
+  }
+  .weapon-btn {
+    width: 48px;
+    height: 48px;
+  }
+  .weapon-btn[data-w="0"] { right: 94px; bottom: 16px; }
+  .weapon-btn[data-w="1"] { right: 73px; bottom: 73px; }
+  .weapon-btn[data-w="2"] { right: 16px; bottom: 94px; }
+  .weapon-btn .w-svg { width: 21px; height: 21px; margin-top: -2px; }
+  .weapon-btn .w-pips { gap: 2.5px; }
+  .weapon-btn .w-pips i { width: 7px; height: 3px; }
+  .weapon-btn .w-label { font-size: 7.5px; bottom: -11px; }
+  .weapon-btn.maxed::after { font-size: 7px; top: -5px; right: -4px; padding: 1px 4px; }
+
+  /* Compact 2-column landscape Join Card (no scroll) */
+  .join-card {
+    max-width: 650px;
+    padding: 14px 18px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 14px;
+    align-items: center;
+    text-align: left;
+  }
+  .logo-badge { font-size: 9.5px; padding: 3px 9px; margin-bottom: 6px; }
+  .game-title { font-size: 28px; margin: 2px 0; }
+  .game-subtitle { font-size: 12px; margin-bottom: 8px; }
+  .join-form { gap: 7px; }
+  .field-label { font-size: 11.5px; }
+  #player-name { padding: 10px 12px; font-size: 14px; }
+  .btn-primary { min-height: 44px; font-size: 14px; }
+  .quick-guide {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    padding-left: 14px;
+  }
+  .guide-row { justify-content: flex-start; margin-bottom: 8px; }
+  .guide-text { font-size: 11px; line-height: 1.45; }
+  .join-status { grid-column: 1 / -1; margin-top: 2px; min-height: 0; text-align: center; }
+
+  /* Compact landscape Victory Card (no cut-off) */
+  .victory-card {
+    max-width: 640px;
+    padding: 14px 18px;
+  }
+  .victory-badge { font-size: 10.5px; padding: 4px 10px; margin-bottom: 6px; }
+  .victory-message { font-size: 18px; margin: 2px 0 4px; }
+  .victory-quote { font-size: 12px; margin-bottom: 8px; }
+  .vic-personal { padding: 6px 10px; font-size: 11.5px; margin-bottom: 8px; }
+  .vic-board { padding: 7px 10px; margin-bottom: 10px; max-height: 110px; overflow-y: auto; }
+  .vic-board-title { font-size: 10px; margin-bottom: 5px; }
+  .vic-row { font-size: 11.5px; padding: 3px 7px; }
+  .btn-secondary, .btn-compact { min-height: 40px; font-size: 12.5px; }
 }
