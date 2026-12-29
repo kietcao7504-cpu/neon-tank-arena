@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bảng Điều Khiển Giáo Viên — NEON TANK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060914;
+      --panel: rgba(12, 19, 40, 0.9);
+      --border: rgba(0, 245, 255, 0.3);
+      --cyan: #00f5ff;
+      --pink: #ff2e93;
+      --gold: #ffd166;
+      --green: #38ef7d;
+      --text: #eef6ff;
+      --muted: #98b0d4;
+      --font: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 18% 12%, #13224a 0%, #060914 55%);
+      color: var(--text);
+      font-family: var(--font);
+      padding: 20px;
+    }
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 900;
+    }
+    .brand h1 .c { color: var(--cyan); }
+    .brand h1 .p { color: var(--pink); }
+    .brand p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: rgba(0, 245, 255, 0.12);
+      color: var(--cyan);
+      font-family: var(--font);
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-danger {
+      border-color: rgba(255, 46, 147, 0.6);
+      background: rgba(255, 46, 147, 0.16);
+      color: #ff99c8;
+    }
+    .btn-danger:hover { background: rgba(255, 46, 147, 0.28); }
+    .btn-link {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .stat-val {
+      margin-top: 4px;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+    .stat-card.gold .stat-val { color: var(--gold); }
+    .stat-card.green .stat-val { color: var(--green); }
+    .stat-card.pink .stat-val { color: var(--pink); }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 0 32px rgba(0, 245, 255, 0.08);
+    }
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* QR Panel */
+    .qr-panel { text-align: center; }
+    .qr-box {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 18px;
+      width: 240px;
+      height: 240px;
+      margin: 10px auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 28px rgba(0, 245, 255, 0.25);
+    }
+    .qr-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .url-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .url-input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      background: rgba(5, 9, 22, 0.9);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .qr-note {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin: 8px 0 0;
+    }
+    .copy-feedback {
+      min-height: 18px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      margin-top: 4px;
+    }
+
+    /* Rooms Grid */
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 14px;
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+    }
+    .room-card {
+      background: rgba(7, 13, 30, 0.88);
+      border: 1.5px solid rgba(0, 245, 255, 0.28);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .room-card.victory {
+      border-color: rgba(56, 239, 125, 0.65);
+      box-shadow: 0 0 22px rgba(56, 239, 125, 0.18);
+    }
+    .room-card.boss {
+      border-color: rgba(255, 46, 147, 0.65);
+    }
+    .room-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .room-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+    .room-count {
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(0, 245, 255, 0.14);
+      color: var(--text);
+    }
+    .room-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .room-card.victory .room-status { color: var(--green); }
+    .room-card.boss .room-status { color: #ff99c8; }
+
+    .prog-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00f5ff, #38ef7d);
+      transition: width 0.25s;
+    }
+    .room-card.boss .prog-fill {
+      background: linear-gradient(90deg, #ff2e93, #ffd166);
+    }
+
+    .player-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    /* MVP Leaderboard */
+    .mvp-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .mvp-table th, .mvp-table td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mvp-table th {
+      color: var(--muted);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .conn-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 239, 125, 0.18);
+      color: var(--green);
+    }
+    .conn-pill.off {
+      background: rgba(255, 46, 147, 0.25);
+      color: #ff99c8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1><span class="c">NEON</span> <span class="p">TANK</span> — Bảng Điều Khiển Giáo Viên</h1>
+        <p>Quét mã QR chiếu trên bảng • Tự động ghép phòng ngẫu nhiên (~10 máy/phòng)</p>
+      </div>
+      <div class="header-actions">
+        <span id="conn-pill" class="conn-pill off">Đang kết nối...</span>
+        <a href="/" target="_blank" class="btn btn-link">🎮 Mở thử game</a>
+        <button id="reset-btn" type="button" class="btn btn-danger">🔄 Đặt lại tất cả phòng</button>
+      </div>
+    </header>
+
+    <section class="stats-strip">
+      <div class="stat-card">
+        <div class="stat-label">Tổng học sinh đang chơi</div>
+        <div id="stat-players" class="stat-val">0</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-label">Số phòng đang mở</div>
+        <div id="stat-rooms" class="stat-val">0</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-label">Phòng đã hạ Boss</div>
+        <div id="stat-victory" class="stat-val">0</div>
+      </div>
+      <div class="stat-card pink">
+        <div class="stat-label">Độ trễ tick server</div>
+        <div id="stat-tick" class="stat-val">0 ms</div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <!-- Left: QR Code -->
+      <aside class="panel qr-panel">
+        <h2 style="justify-content:center;">📱 QUÉT QR ĐỂ VÀO CHIẾN</h2>
+        <div id="qr-box" class="qr-box">Đang tạo mã QR...</div>
+        <div class="url-row">
+          <input id="game-url" class="url-input" type="text" readonly />
+          <button id="copy-btn" type="button" class="btn">Copy</button>
+        </div>
+        <div id="copy-feedback" class="copy-feedback"></div>
+        <p class="qr-note">
+          Học sinh không cần đăng nhập hay chờ đủ phòng — quét mã là tự vào chiến ngay!<br />
+          Hoàn thành 3 vòng sẽ hiện lời chúc của <b>Thầy Kiệt</b>.
+        </p>
+      </aside>
+
+      <!-- Right: Rooms + MVP -->
+      <main>
+        <section class="panel" style="margin-bottom: 18px;">
+          <h2><span>🛰️ Trạng Thái Các Phòng Trực Tiếp</span><span id="rooms-subtitle" style="font-size:12px;color:var(--muted);"></span></h2>
+          <div id="rooms-grid" class="rooms-grid">
+            <div class="empty-state">Chưa có học sinh nào vào phòng. Hãy chiếu mã QR bên trái để cả lớp quét tham gia!</div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>🏆 Bảng Vàng MVP Toàn Lớp</h2>
+          <table class="mvp-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Chiến binh</th>
+                <th>Phòng</th>
+                <th>Điểm</th>
+                <th>Hạ gục</th>
+                <th>Sát thương Boss</th>
+              </tr>
+            </thead>
+            <tbody id="mvp-body">
+              <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:16px;">Chưa có dữ liệu điểm số.</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const qrBox = document.getElementById('qr-box');
+      const gameUrlInput = document.getElementById('game-url');
+      const copyBtn = document.getElementById('copy-btn');
+      const copyFeedback = document.getElementById('copy-feedback');
+      const connPill = document.getElementById('conn-pill');
+      const resetBtn = document.getElementById('reset-btn');
+
+      const statPlayers = document.getElementById('stat-players');
+      const statRooms = document.getElementById('stat-rooms');
+      const statVictory = document.getElementById('stat-victory');
+      const statTick = document.getElementById('stat-tick');
+      const roomsGrid = document.getElementById('rooms-grid');
+      const roomsSubtitle = document.getElementById('rooms-subtitle');
+      const mvpBody = document.getElementById('mvp-body');
+
+      async function loadQr() {
+        try {
+          const infoRes = await fetch('/api/info');
+          const info = await infoRes.json();
+          const url = info.suggestedUrl || location.origin;
+          gameUrlInput.value = url;
+          const qrRes = await fetch(`/api/qr?url=${encodeURIComponent(url)}`);
+          const svg = await qrRes.text();
+          qrBox.innerHTML = svg;
+        } catch {
+          qrBox.textContent = 'Không tải được QR';
+        }
+      }
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(gameUrlInput.value);
+          copyFeedback.textContent = '✅ Đã sao chép đường dẫn!';
+          setTimeout(() => { copyFeedback.textContent = ''; }, 2200);
+        } catch {
+          gameUrlInput.select();
+          document.execCommand('copy');
+          copyFeedback.textContent = '✅ Đã sao chép!';
+          setTimeout(() => { copyFeedback.textContent = ''; }, 2200);
+        }
+      });
+
+      resetBtn.addEventListener('click', async () => {
+        if (!confirm('Đặt lại tất cả các phòng? Toàn bộ học sinh đang kết nối sẽ được đưa vào phòng mới từ Đợt 1.')) return;
+        resetBtn.disabled = true;
+        try {
+          await fetch('/api/reset', { method: 'POST' });
+        } finally {
+          resetBtn.disabled = false;
+        }
+      });
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+        }[ch]));
+      }
+
+      function renderTeacher(data) {
+        statPlayers.textContent = data.totalPlayers;
+        statRooms.textContent = data.totalRooms;
+        statVictory.textContent = data.victoryRooms;
+        statTick.textContent = `${data.avgTickMs} ms`;
+        roomsSubtitle.textContent = `${data.totalRooms} phòng • tối đa 10 máy/phòng`;
+
+        if (!data.rooms || data.rooms.length === 0) {
+          roomsGrid.innerHTML = '<div class="empty-state">Chưa có học sinh nào vào phòng. Hãy chiếu mã QR bên trái để cả lớp quét tham gia!</div>';
+        } else {
+          roomsGrid.innerHTML = data.rooms.map((r) => {
+            const isVic = r.status === 'victory';
+            const isBoss = !isVic && r.wave === 3;
+            const cls = isVic ? 'victory' : isBoss ? 'boss' : '';
+            let statusText = `Đợt ${r.wave} • ${r.waveKills}/${r.waveTarget} quái`;
+            let pct = r.waveTarget > 0 ? Math.min(100, Math.round((r.waveKills / r.waveTarget) * 100)) : 0;
+
+            if (isVic) {
+              statusText = '🏆 Đã hoàn thành — Đang xem lời chúc Thầy Kiệt';
+              pct = 100;
+            } else if (isBoss) {
+              const bossPct = r.bossHpPct !== null ? r.bossHpPct : 100;
+              statusText = `⚠️ Siêu Boss (Giai đoạn ${r.bossPhase || 1}) • còn ${bossPct}% HP`;
+              pct = bossPct;
+            }
+
+            const chips = r.players.map((p) => (
+              `<span class="chip"><span class="chip-dot" style="background:${escapeHtml(p.color)}"></span>${escapeHtml(p.name)} (${p.score}đ)</span>`
+            )).join('');
+
+            return `
+              <div class="room-card ${cls}">
+                <div class="room-head">
+                  <span class="room-name">${escapeHtml(r.name)}</span>
+                  <span class="room-count">${r.playersCount}/${r.maxPlayers} máy</span>
+                </div>
+                <div class="room-status">${statusText}</div>
+                <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+                <div class="player-chips">${chips || '<span style="font-size:11px;color:var(--muted);">Trống</span>'}</div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        if (!data.topPlayers || data.topPlayers.length === 0) {
+          mvpBody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:16px;">Chưa có dữ liệu điểm số.</td></tr>';
+        } else {
+          mvpBody.innerHTML = data.topPlayers.map((p, idx) => {
+            const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : (idx + 1);
+            return `
+              <tr>
+                <td><b>${medal}</b></td>
+                <td><span class="chip-dot" style="display:inline-block;margin-right:6px;background:${escapeHtml(p.color)}"></span><b>${escapeHtml(p.name)}</b></td>
+                <td>${escapeHtml(p.roomName)}</td>
+                <td style="color:var(--gold);font-weight:800;">${p.score}</td>
+                <td>${p.kills}</td>
+                <td>${p.bossDamage}</td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+
+      function connectWs() {
+        const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const ws = new WebSocket(`${proto}//${location.host}/ws?role=teacher`);
+
+        ws.onopen = () => {
+          connPill.textContent = '● Trực tuyến';
+          connPill.classList.remove('off');
+        };
+        ws.onmessage = (e) => {
+          try {
+            const data = JSON.parse(e.data);
+            if (data.t === 'teacher') renderTeacher(data);
+          } catch {}
+        };
+        ws.onclose = () => {
+          connPill.textContent = 'Mất kết nối — Đang thử lại';
+          connPill.classList.add('off');
+          setTimeout(connectWs, 2000);
+        };
+      }
+
+      loadQr();
+      connectWs();
+    })();
+  </script>
+</body>
+</html>

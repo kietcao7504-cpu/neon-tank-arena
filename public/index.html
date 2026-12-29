@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>NEON TANK — Chiến Đội Lớp Học</title>
+  <meta name="theme-color" content="#060914" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Live Arena Canvas -->
+  <canvas id="game-canvas" aria-label="Đấu trường xe tăng Neon"></canvas>
+
+  <!-- Join / Welcome Overlay -->
+  <div id="join-screen" class="overlay active">
+    <div class="join-card glass-neon">
+      <div class="logo-badge">CO-OP • 40 MÁY • NEON SCI-FI</div>
+      <h1 class="game-title">
+        <span class="neon-cyan">NEON</span> <span class="neon-pink">TANK</span>
+      </h1>
+      <p class="game-subtitle">Chiến Đội Lớp Học — 3 Đợt Quái &amp; Siêu Boss</p>
+
+      <form id="join-form" class="join-form" autocomplete="off">
+        <label class="field-label" for="player-name">Tên chiến binh của bạn (tùy chọn)</label>
+        <input
+          id="player-name"
+          type="text"
+          maxlength="18"
+          placeholder="Bỏ trống để lấy tên ngẫu nhiên..."
+          enterkeyhint="go"
+        />
+        <button id="join-btn" type="submit" class="btn-primary">
+          <span>VÀO CHIẾN NGAY</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+
+      <div class="quick-guide">
+        <div class="guide-row">
+          <span class="pill pill-cyan">
+            <svg class="pill-svg" viewBox="0 0 36 36" aria-hidden="true">
+              <rect x="4" y="10" width="16" height="5" rx="2" fill="currentColor" opacity="0.88"/>
+              <rect x="4" y="21" width="16" height="5" rx="2" fill="currentColor" opacity="0.88"/>
+              <rect x="23" y="10.5" width="9" height="4" rx="2" fill="#fff"/>
+              <rect x="22" y="21.5" width="10" height="4" rx="2" fill="#fff"/>
+              <path d="M4 17.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+            </svg>
+            Liên thanh
+          </span>
+          <span class="pill pill-gold">
+            <svg class="pill-svg" viewBox="0 0 36 36" aria-hidden="true">
+              <path d="M5 13l9 3.5v3L5 23V13z" fill="currentColor" opacity="0.9"/>
+              <circle cx="14" cy="18" r="3" fill="#fff"/>
+              <path d="M18 18h13" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+              <path d="M17.5 14l11-7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <path d="M17.5 22l11 7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            Chùm tia
+          </span>
+          <span class="pill pill-pink">
+            <svg class="pill-svg" viewBox="0 0 36 36" aria-hidden="true">
+              <path d="M12 18l-6-4 1.8 4L6 22l6-4z" fill="#ffd166"/>
+              <path d="M11 14h11c5 0 9 2.2 9 4s-4 4-9 4H11v-8z" fill="currentColor"/>
+              <path d="M13 14l-3-5h5l3 5zm0 8l-3 5h5l3-5z" fill="currentColor" opacity="0.72"/>
+              <circle cx="24" cy="18" r="2.6" fill="#fff"/>
+            </svg>
+            Đại bác
+          </span>
+        </div>
+        <p class="guide-text">
+          📱 <b>Điện thoại:</b> Joystick trái chạy • Giữ nút phải tự ngắm bắn • Kéo nhẹ để ngắm tay<br />
+          💻 <b>Máy tính:</b> WASD di chuyển • Chuột ngắm &amp; bắn • Phím 1 / 2 / 3 đổi đạn
+        </p>
+      </div>
+      <div id="join-status" class="join-status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- In-Game HUD -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-top">
+      <div class="hud-left-stack">
+        <div id="room-badge" class="hud-pill room-pill">Phòng -- • --/10</div>
+        <div class="player-bars">
+          <div class="bar-track hp-track">
+            <div id="hp-fill" class="bar-fill hp-fill" style="width: 100%;"></div>
+            <span id="hp-text" class="bar-label">HP 100/100</span>
+          </div>
+          <div id="shield-track" class="bar-track shield-track hidden">
+            <div id="shield-fill" class="bar-fill shield-fill" style="width: 0%;"></div>
+            <span id="shield-text" class="bar-label">KHIÊN 0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center-stack">
+        <div id="wave-pill" class="hud-pill wave-pill">Đợt 1 • 0/15</div>
+        <div id="boss-bar-wrap" class="boss-bar-wrap hidden">
+          <div class="boss-name-row">
+            <span class="boss-title">⚠ SIÊU BOSS: LÕI HỦY DIỆT OMEGA</span>
+            <span id="boss-hp-pct">100%</span>
+          </div>
+          <div class="boss-bar-track">
+            <div id="boss-hp-fill" class="boss-bar-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right-stack">
+        <div id="score-pill" class="hud-pill score-pill">0đ • 0/3</div>
+        <button id="mute-btn" type="button" class="icon-btn" aria-label="Bật hoặc tắt âm thanh">🔊</button>
+      </div>
+    </div>
+
+    <!-- Wave / Alert Toast Banner -->
+    <div id="wave-banner" class="wave-banner hidden"></div>
+
+    <!-- Respawn Overlay -->
+    <div id="respawn-overlay" class="respawn-overlay hidden">
+      <div class="respawn-card">
+        <div class="respawn-icon">🛠️</div>
+        <div class="respawn-title">Xe tăng đang sửa chữa...</div>
+        <div id="respawn-countdown" class="respawn-sub">Hồi sinh sau 5s</div>
+      </div>
+    </div>
+
+    <!-- Touch / Weapon Controls Layer -->
+    <div id="touch-layer" class="touch-layer">
+      <!-- Dynamic Left Joystick Visual -->
+      <div id="move-joy-base" class="joy-base hidden">
+        <div id="move-joy-knob" class="joy-knob"></div>
+      </div>
+
+      <!-- Bottom Center: Weapon Selector Dock -->
+      <div id="weapon-dock" class="weapon-dock" role="group" aria-label="Chọn loại đạn">
+        <button type="button" class="weapon-btn active" data-w="0" title="Liên thanh (Phím 1)">
+          <span class="w-key">1</span>
+          <svg class="w-svg" viewBox="0 0 36 36" aria-hidden="true">
+            <rect x="4" y="9" width="15" height="6" rx="2.5" fill="currentColor" opacity="0.4"/>
+            <rect x="4" y="21" width="15" height="6" rx="2.5" fill="currentColor" opacity="0.4"/>
+            <rect x="6" y="10.5" width="12" height="3" rx="1.5" fill="currentColor"/>
+            <rect x="6" y="22.5" width="12" height="3" rx="1.5" fill="currentColor"/>
+            <rect x="21" y="9.8" width="11" height="4.4" rx="2.2" fill="#e8ffff"/>
+            <rect x="20" y="21.8" width="12" height="4.4" rx="2.2" fill="#e8ffff"/>
+            <rect x="11" y="16.4" width="14" height="3.2" rx="1.6" fill="currentColor" opacity="0.75"/>
+          </svg>
+          <span class="w-label">Liên thanh</span>
+          <span class="w-pips" aria-label="Cấp nâng cấp"><i></i><i></i><i></i></span>
+        </button>
+
+        <button type="button" class="weapon-btn" data-w="1" title="Chùm tia (Phím 2)">
+          <span class="w-key">2</span>
+          <svg class="w-svg" viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M4 12.5l10.5 3v5L4 23.5v-11z" fill="currentColor" opacity="0.42"/>
+            <path d="M5.5 14l8 2v4l-8 2v-8z" fill="currentColor"/>
+            <circle cx="14.5" cy="18" r="3.4" fill="#fff7d6"/>
+            <line x1="18.5" y1="18" x2="31.5" y2="18" stroke="#fff7d6" stroke-width="3.2" stroke-linecap="round"/>
+            <line x1="17.5" y1="13.5" x2="29" y2="6.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <line x1="17.5" y1="22.5" x2="29" y2="29.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="31" cy="18" r="2.2" fill="#fff"/>
+            <circle cx="29" cy="6.5" r="2" fill="currentColor"/>
+            <circle cx="29" cy="29.5" r="2" fill="currentColor"/>
+          </svg>
+          <span class="w-label">Chùm tia</span>
+          <span class="w-pips" aria-label="Cấp nâng cấp"><i></i><i></i><i></i></span>
+        </button>
+
+        <button type="button" class="weapon-btn" data-w="2" title="Đại bác (Phím 3)">
+          <span class="w-key">3</span>
+          <svg class="w-svg" viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="26" cy="18" r="7.5" fill="currentColor" opacity="0.24"/>
+            <path d="M12.5 18L4.5 13l2.2 5-2.2 5 8-5z" fill="#ffd166"/>
+            <path d="M14 13.5l-3.5-5.5h5.2l3.8 5.5zM14 22.5l-3.5 5.5h5.2l3.8-5.5z" fill="currentColor" opacity="0.72"/>
+            <path d="M11.5 13.2h11.5c5.2 0 9.5 2.4 9.5 4.8s-4.3 4.8-9.5 4.8H11.5v-9.6z" fill="currentColor"/>
+            <rect x="14.5" y="16" width="8.5" height="4" rx="2" fill="#ffe6f3"/>
+            <circle cx="26.5" cy="18" r="2.4" fill="#fff"/>
+          </svg>
+          <span class="w-label">Đại bác</span>
+          <span class="w-pips" aria-label="Cấp nâng cấp"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+
+      <!-- Right Side: Brawl Stars Aim/Fire Stick -->
+      <div class="action-cluster">
+        <div id="fire-stick-zone" class="fire-stick-zone" aria-label="Giữ để bắn tự động hoặc kéo để ngắm">
+          <div class="fire-ring"></div>
+          <div id="fire-knob" class="fire-knob">
+            <span>BẮN</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Mini Hint -->
+    <div class="desktop-hint">WASD chạy • Chuột ngắm &amp; bắn • 1-2-3 đổi đạn</div>
+  </div>
+
+  <!-- Connection Toast -->
+  <div id="conn-toast" class="conn-toast hidden">Đang kết nối lại máy chủ...</div>
+
+  <!-- Victory Farewell Screen -->
+  <div id="victory-screen" class="overlay victory-overlay hidden">
+    <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+    <div class="victory-card glass-neon">
+      <div class="victory-badge">🏆 CHIẾN THẮNG • <span id="vic-room">Phòng 1</span></div>
+      <h2 class="victory-message">Thầy Kiệt chúc các bạn hạnh phúc trên con đường mình đã chọn</h2>
+      <p class="victory-quote">“Chọn làm điều mình tin, tin vào điều mình làm”</p>
+
+      <div class="vic-personal">
+        <span>👤 <b id="vic-my-name">Chiến binh</b></span>
+        <span>⭐ <b id="vic-my-score">0</b> điểm</span>
+        <span>🎯 <b id="vic-my-kills">0</b> hạ gục</span>
+        <span>⏱ <b id="vic-duration">0:00</b></span>
+      </div>
+
+      <div class="vic-board">
+        <div class="vic-board-title">Top Chiến Công Trong Phòng</div>
+        <div id="vic-leaderboard" class="vic-list"></div>
+      </div>
+
+      <div class="vic-actions">
+        <button id="save-card-btn" type="button" class="btn-secondary">📸 Lưu ảnh kỷ niệm</button>
+        <button id="play-again-btn" type="button" class="btn-primary btn-compact">🚀 Chơi lại / Vào phòng mới</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/sound.js"></script>
+  <script src="/js/renderer.js"></script>
+  <script src="/js/controls.js"></script>
+  <script src="/js/client.js"></script>
+</body>
+</html>
