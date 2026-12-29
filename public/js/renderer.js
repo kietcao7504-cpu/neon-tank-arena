@@ -57,8 +57,11 @@
       if (this.width < this.height) {
         // Portrait phone: show comfortable horizontal arena slice
         this.zoom = Math.max(0.58, Math.min(0.92, this.width / 660));
+      } else if (this.height < 540) {
+        // Landscape phone: wider MOBA battlefield visibility
+        this.zoom = Math.max(0.54, Math.min(0.82, this.height / 540));
       } else {
-        // Landscape / Desktop
+        // Tablet Landscape / Desktop
         this.zoom = Math.max(0.68, Math.min(1.05, minDim / 680));
       }
     }
@@ -701,10 +704,11 @@
     }
 
     drawMiniMap(ctx, snapshot, myId) {
-      const mw = this.width < 600 ? 96 : 132;
+      const isPhoneLandscape = this.width > this.height && this.height < 540;
+      const mw = isPhoneLandscape ? 88 : (this.width < 600 ? 96 : 132);
       const mh = Math.round(mw * (this.arenaH / this.arenaW));
-      const mx = this.width - mw - 12;
-      const my = this.width < 600 ? 110 : 62;
+      const mx = this.width - mw - (isPhoneLandscape ? 16 : 12);
+      const my = isPhoneLandscape ? 46 : (this.width < 600 ? 110 : 62);
       const sx = mw / this.arenaW;
       const sy = mh / this.arenaH;
 
