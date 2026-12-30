@@ -12,24 +12,18 @@
 
   /* Dynamic viewport-adaptive control variables (updated live by controls.js) */
   --vv-h: 100dvh;
-  --fire-size: clamp(68px, 19vmin, 94px);
-  --fire-knob: clamp(48px, 13.3vmin, 66px);
-  --skill-size: clamp(44px, 12.5vmin, 58px);
-  --skill-svg: clamp(20px, 5.5vmin, 25px);
-  --pip-w: clamp(7px, 1.9vmin, 9px);
-  --cluster-size: 176px;
-  --arc-size: 170px;
-  --arc-offset: -34px;
-  --w0-r: 109px;
-  --w0-b: 18px;
-  --w1-r: 85px;
-  --w1-b: 85px;
-  --w2-r: 18px;
-  --w2-b: 109px;
-  --joy-hint-size: clamp(76px, 22vmin, 102px);
+  --fire-size: clamp(64px, 19vmin, 92px);
+  --fire-knob: clamp(45px, 13.3vmin, 64px);
+  --skill-w: clamp(50px, 15vmin, 68px);
+  --skill-h: clamp(42px, 12.5vmin, 56px);
+  --skill-svg: clamp(19px, 5.2vmin, 25px);
+  --pip-w: clamp(7px, 2vmin, 10px);
+  --btn-gap: 6px;
+  --stack-gap: 10px;
+  --joy-hint-size: clamp(76px, 22vmin, 100px);
   --joy-hint-dot: clamp(32px, 9.2vmin, 42px);
-  --edge-x: 14px;
-  --edge-y: 14px;
+  --edge-x: 12px;
+  --edge-y: 12px;
 }
 
 * {
@@ -954,13 +948,12 @@ html, body {
 /* Wide Desktop Mouse: clean bottom-center weapon bar, hide touch controls */
 @media (hover: hover) and (pointer: fine) and (min-width: 1025px) {
   .fire-stick-zone,
-  .joy-hint,
-  .skill-arc-ring {
+  .joy-hint {
     display: none !important;
   }
 }
 
-/* Mobile / Touch / Tablet / Narrow: Liên Quân & Mobile Legends dynamic polar arc */
+/* Mobile / Touch / Tablet / Narrow: Vertical right-hand weapon column above Fire button */
 @media (pointer: coarse), (hover: none), (max-width: 1024px) {
   .joy-hint {
     display: flex;
@@ -975,82 +968,74 @@ html, body {
     height: var(--joy-hint-dot);
   }
 
-  .skill-arc-ring {
-    display: block;
-    right: var(--arc-offset);
-    bottom: var(--arc-offset);
-    width: var(--arc-size);
-    height: var(--arc-size);
-  }
-
   .action-cluster {
     position: fixed;
     right: max(var(--edge-x), env(safe-area-inset-right));
     bottom: max(var(--edge-y), env(safe-area-inset-bottom));
-    width: var(--cluster-size);
-    height: var(--cluster-size);
+    width: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--stack-gap);
     pointer-events: none;
-  }
-
-  .fire-stick-zone {
-    position: absolute;
-    right: 6px;
-    bottom: 6px;
-    width: var(--fire-size);
-    height: var(--fire-size);
-  }
-
-  .fire-knob {
-    width: var(--fire-knob);
-    height: var(--fire-knob);
-    font-size: clamp(11px, 3vmin, 14px);
   }
 
   .weapon-dock {
-    position: absolute;
-    inset: 0;
+    position: static;
     left: auto;
     bottom: auto;
     transform: none;
-    background: none;
-    border: none;
-    box-shadow: none;
-    padding: 0;
-    gap: 0;
-    backdrop-filter: none;
-    pointer-events: none;
-  }
-
-  .weapon-btn {
-    position: absolute;
-    width: var(--skill-size);
-    height: var(--skill-size);
-    min-width: 0;
-    min-height: 0;
-    padding: 0;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.24);
-    background: radial-gradient(circle at 35% 30%, rgba(22, 34, 68, 0.94), rgba(6, 11, 24, 0.94));
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
-    gap: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--btn-gap);
+    padding: 5px;
+    border-radius: 16px;
+    background: rgba(6, 12, 28, 0.80);
+    border: 1.5px solid rgba(0, 245, 255, 0.28);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48);
+    backdrop-filter: blur(6px);
     pointer-events: auto;
   }
 
-  .weapon-btn[data-w="0"] { right: var(--w0-r); bottom: var(--w0-b); }
-  .weapon-btn[data-w="1"] { right: var(--w1-r); bottom: var(--w1-b); }
-  .weapon-btn[data-w="2"] { right: var(--w2-r); bottom: var(--w2-b); }
+  .weapon-btn {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: var(--skill-w);
+    height: var(--skill-h);
+    min-width: 0;
+    min-height: 0;
+    padding: 3px 4px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    pointer-events: auto;
+  }
 
   .weapon-btn .w-key { display: none; }
 
   .weapon-btn .w-svg {
     width: var(--skill-svg);
     height: var(--skill-svg);
-    margin-top: -2px;
+  }
+
+  .weapon-btn .w-label {
+    position: static;
+    transform: none;
+    font-size: clamp(7.5px, 2vmin, 9px);
+    font-weight: 800;
+    line-height: 1;
+    white-space: nowrap;
   }
 
   .weapon-btn .w-pips {
-    gap: 2.5px;
-    margin-top: 0;
+    gap: 3px;
+    margin-top: 1px;
   }
 
   .weapon-btn .w-pips i {
@@ -1058,25 +1043,9 @@ html, body {
     height: 3px;
   }
 
-  .weapon-btn .w-label {
-    position: absolute;
-    bottom: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: clamp(7px, 2vmin, 8.5px);
-    font-weight: 800;
-    color: rgba(235, 245, 255, 0.92);
-    text-shadow: 0 1px 4px #000, 0 0 6px #000;
-    pointer-events: none;
-  }
-
   .weapon-btn.active {
-    transform: scale(1.08);
-    border-width: 2.5px;
-  }
-
-  .weapon-btn.active .w-label {
-    color: var(--w-col);
+    transform: scale(1.04);
+    border-width: 2px;
   }
 
   .weapon-btn.maxed::after {
@@ -1087,7 +1056,21 @@ html, body {
   }
 
   .weapon-btn:active {
-    transform: scale(0.92);
+    transform: scale(0.93);
+  }
+
+  .fire-stick-zone {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: var(--fire-size);
+    height: var(--fire-size);
+  }
+
+  .fire-knob {
+    width: var(--fire-knob);
+    height: var(--fire-knob);
+    font-size: clamp(11px, 3vmin, 14px);
   }
 }
 
