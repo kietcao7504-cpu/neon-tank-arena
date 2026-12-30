@@ -9,6 +9,27 @@
   --text: #eef6ff;
   --muted: #9cb2d4;
   --font: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Dynamic viewport-adaptive control variables (updated live by controls.js) */
+  --vv-h: 100dvh;
+  --fire-size: clamp(68px, 19vmin, 94px);
+  --fire-knob: clamp(48px, 13.3vmin, 66px);
+  --skill-size: clamp(44px, 12.5vmin, 58px);
+  --skill-svg: clamp(20px, 5.5vmin, 25px);
+  --pip-w: clamp(7px, 1.9vmin, 9px);
+  --cluster-size: 176px;
+  --arc-size: 170px;
+  --arc-offset: -34px;
+  --w0-r: 109px;
+  --w0-b: 18px;
+  --w1-r: 85px;
+  --w1-b: 85px;
+  --w2-r: 18px;
+  --w2-b: 109px;
+  --joy-hint-size: clamp(76px, 22vmin, 102px);
+  --joy-hint-dot: clamp(32px, 9.2vmin, 42px);
+  --edge-x: 14px;
+  --edge-y: 14px;
 }
 
 * {
@@ -20,8 +41,7 @@ html, body {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100%;
-  height: 100dvh;
+  height: var(--vv-h, 100dvh);
   overflow: hidden;
   background: var(--bg);
   color: var(--text);
@@ -40,8 +60,7 @@ html, body {
   position: fixed;
   inset: 0;
   width: 100%;
-  height: 100%;
-  height: 100dvh;
+  height: var(--vv-h, 100dvh);
   display: block;
   touch-action: none;
   background: radial-gradient(circle at 50% 50%, #0d1630 0%, #060914 78%);
@@ -941,43 +960,50 @@ html, body {
   }
 }
 
-/* Mobile / Touch / Tablet / Narrow: Liên Quân & Mobile Legends radial arc around Fire button */
+/* Mobile / Touch / Tablet / Narrow: Liên Quân & Mobile Legends dynamic polar arc */
 @media (pointer: coarse), (hover: none), (max-width: 1024px) {
   .joy-hint {
     display: flex;
+    left: max(var(--edge-x), env(safe-area-inset-left));
+    bottom: max(var(--edge-y), env(safe-area-inset-bottom));
+    width: var(--joy-hint-size);
+    height: var(--joy-hint-size);
+  }
+
+  .joy-hint-dot {
+    width: var(--joy-hint-dot);
+    height: var(--joy-hint-dot);
   }
 
   .skill-arc-ring {
     display: block;
+    right: var(--arc-offset);
+    bottom: var(--arc-offset);
+    width: var(--arc-size);
+    height: var(--arc-size);
   }
 
   .action-cluster {
     position: fixed;
-    right: max(12px, env(safe-area-inset-right));
-    bottom: max(14px, env(safe-area-inset-bottom));
-    width: 176px;
-    height: 176px;
+    right: max(var(--edge-x), env(safe-area-inset-right));
+    bottom: max(var(--edge-y), env(safe-area-inset-bottom));
+    width: var(--cluster-size);
+    height: var(--cluster-size);
     pointer-events: none;
-  }
-
-  .skill-arc-ring {
-    right: -34px;
-    bottom: -34px;
-    width: 172px;
-    height: 172px;
   }
 
   .fire-stick-zone {
     position: absolute;
     right: 6px;
     bottom: 6px;
-    width: 92px;
-    height: 92px;
+    width: var(--fire-size);
+    height: var(--fire-size);
   }
 
   .fire-knob {
-    width: 64px;
-    height: 64px;
+    width: var(--fire-knob);
+    height: var(--fire-knob);
+    font-size: clamp(11px, 3vmin, 14px);
   }
 
   .weapon-dock {
@@ -997,8 +1023,8 @@ html, body {
 
   .weapon-btn {
     position: absolute;
-    width: 56px;
-    height: 56px;
+    width: var(--skill-size);
+    height: var(--skill-size);
     min-width: 0;
     min-height: 0;
     padding: 0;
@@ -1010,34 +1036,34 @@ html, body {
     pointer-events: auto;
   }
 
-  .weapon-btn[data-w="0"] { right: 109px; bottom: 18px; }
-  .weapon-btn[data-w="1"] { right: 85px; bottom: 85px; }
-  .weapon-btn[data-w="2"] { right: 18px; bottom: 109px; }
+  .weapon-btn[data-w="0"] { right: var(--w0-r); bottom: var(--w0-b); }
+  .weapon-btn[data-w="1"] { right: var(--w1-r); bottom: var(--w1-b); }
+  .weapon-btn[data-w="2"] { right: var(--w2-r); bottom: var(--w2-b); }
 
   .weapon-btn .w-key { display: none; }
 
   .weapon-btn .w-svg {
-    width: 24px;
-    height: 24px;
-    margin-top: -3px;
+    width: var(--skill-svg);
+    height: var(--skill-svg);
+    margin-top: -2px;
   }
 
   .weapon-btn .w-pips {
-    gap: 3px;
+    gap: 2.5px;
     margin-top: 0;
   }
 
   .weapon-btn .w-pips i {
-    width: 8.5px;
+    width: var(--pip-w);
     height: 3px;
   }
 
   .weapon-btn .w-label {
     position: absolute;
-    bottom: -13px;
+    bottom: -12px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 8px;
+    font-size: clamp(7px, 2vmin, 8.5px);
     font-weight: 800;
     color: rgba(235, 245, 255, 0.92);
     text-shadow: 0 1px 4px #000, 0 0 6px #000;
@@ -1056,6 +1082,8 @@ html, body {
   .weapon-btn.maxed::after {
     top: -6px;
     right: -4px;
+    font-size: 7px;
+    padding: 1px 4px;
   }
 
   .weapon-btn:active {
@@ -1080,54 +1108,7 @@ html, body {
   .btn-compact { width: 100%; }
 }
 
-/* Compact portrait phone (<=395px, e.g. iPhone SE / Android mini) */
-@media (max-width: 395px) {
-  .joy-hint {
-    left: max(12px, env(safe-area-inset-left));
-    bottom: max(16px, env(safe-area-inset-bottom));
-    width: 88px;
-    height: 88px;
-  }
-  .joy-hint-dot {
-    width: 36px;
-    height: 36px;
-  }
-  .action-cluster {
-    right: max(8px, env(safe-area-inset-right));
-    bottom: max(10px, env(safe-area-inset-bottom));
-    width: 164px;
-    height: 164px;
-  }
-  .skill-arc-ring {
-    right: -32px;
-    bottom: -32px;
-    width: 160px;
-    height: 160px;
-  }
-  .fire-stick-zone {
-    width: 84px;
-    height: 84px;
-    right: 6px;
-    bottom: 6px;
-  }
-  .fire-knob {
-    width: 58px;
-    height: 58px;
-    font-size: 13px;
-  }
-  .weapon-btn {
-    width: 52px;
-    height: 52px;
-  }
-  .weapon-btn[data-w="0"] { right: 101px; bottom: 16px; }
-  .weapon-btn[data-w="1"] { right: 78px; bottom: 78px; }
-  .weapon-btn[data-w="2"] { right: 16px; bottom: 101px; }
-  .weapon-btn .w-svg { width: 22px; height: 22px; }
-  .weapon-btn .w-pips i { width: 7.5px; height: 3px; }
-  .weapon-btn .w-label { font-size: 7.5px; bottom: -12px; }
-}
-
-/* Dedicated phone landscape tuning (covers all modern phones in landscape <=540px tall) */
+/* Dedicated phone landscape tuning (controls size/positions handled dynamically by controls.js) */
 @media (orientation: landscape) and (max-height: 540px) {
   .overlay {
     padding: 8px 16px;
@@ -1162,50 +1143,6 @@ html, body {
   }
   .boss-name-row { font-size: 9px; margin-bottom: 2px; }
   .boss-bar-track { height: 7px; }
-
-  /* Tight Liên Quân controls snug in bottom corners */
-  .joy-hint {
-    left: max(22px, env(safe-area-inset-left));
-    bottom: max(14px, env(safe-area-inset-bottom));
-    width: 84px;
-    height: 84px;
-  }
-  .joy-hint-dot { width: 34px; height: 34px; }
-  .action-cluster {
-    right: max(18px, env(safe-area-inset-right));
-    bottom: max(12px, env(safe-area-inset-bottom));
-    width: 152px;
-    height: 152px;
-  }
-  .skill-arc-ring {
-    right: -29px;
-    bottom: -29px;
-    width: 148px;
-    height: 148px;
-  }
-  .fire-stick-zone {
-    width: 78px;
-    height: 78px;
-    right: 6px;
-    bottom: 6px;
-  }
-  .fire-knob {
-    width: 54px;
-    height: 54px;
-    font-size: 11.5px;
-  }
-  .weapon-btn {
-    width: 48px;
-    height: 48px;
-  }
-  .weapon-btn[data-w="0"] { right: 94px; bottom: 16px; }
-  .weapon-btn[data-w="1"] { right: 73px; bottom: 73px; }
-  .weapon-btn[data-w="2"] { right: 16px; bottom: 94px; }
-  .weapon-btn .w-svg { width: 21px; height: 21px; margin-top: -2px; }
-  .weapon-btn .w-pips { gap: 2.5px; }
-  .weapon-btn .w-pips i { width: 7px; height: 3px; }
-  .weapon-btn .w-label { font-size: 7.5px; bottom: -11px; }
-  .weapon-btn.maxed::after { font-size: 7px; top: -5px; right: -4px; padding: 1px 4px; }
 
   /* Compact 2-column landscape Join Card (no scroll) */
   .join-card {
