@@ -45,7 +45,7 @@
       this.bindEvents();
     }
 
-    // Dynamic viewport-adaptive polar layout (Method 1)
+    // Dynamic viewport-adaptive vertical-column layout for Mobile & Tablet
     updateLayout() {
       const vv = window.visualViewport;
       const vw = Math.round(vv ? vv.width : window.innerWidth);
@@ -56,50 +56,30 @@
       const isLandscape = vw > vh;
       const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
-      const fire = Math.round(isLandscape ? clamp(shortSide * 0.21, 66, 92) : clamp(shortSide * 0.22, 74, 94));
+      const availableH = Math.max(210, vh - (isLandscape ? 58 : 130));
+      const fire = Math.round(isLandscape ? clamp(shortSide * 0.20, 62, 86) : clamp(shortSide * 0.22, 74, 92));
       const fireKnob = Math.round(fire * 0.70);
-      const skill = Math.round(clamp(fire * 0.61, 44, 58));
-      const gap = Math.round(clamp(shortSide * 0.024, 8, 11));
-      const pad = 6;
-      const fireCenter = pad + fire / 2;
-      const R = fire / 2 + skill / 2 + gap;
-
-      // Exact polar arc coordinates hugging the Fire stick (angles 183°, 135°, 87°)
-      const angles = [183, 135, 87];
-      const pos = angles.map((deg) => {
-        const rad = (deg * Math.PI) / 180;
-        return {
-          r: Math.round(fireCenter - Math.cos(rad) * R - skill / 2),
-          b: Math.round(fireCenter + Math.sin(rad) * R - skill / 2),
-        };
-      });
-
-      const clusterSize = Math.ceil(fireCenter + R + skill / 2 + 8);
-      const arcSize = Math.round(R * 2);
-      const arcOffset = Math.round(fireCenter - R);
-      const joyHint = Math.round(clamp(shortSide * 0.225, 76, 102));
+      const skillH = Math.round(isLandscape ? clamp((availableH - fire - 38) / 3.3, 42, 54) : clamp(shortSide * 0.145, 50, 60));
+      const skillW = Math.round(clamp(skillH * 1.15, 50, 68));
+      const btnGap = Math.round(clamp(skillH * 0.13, 5, 8));
+      const stackGap = Math.round(clamp(shortSide * 0.024, 8, 12));
+      const svgSize = Math.round(clamp(skillH * 0.44, 19, 26));
+      const pipW = Math.max(7, Math.round(skillW * 0.17));
+      const joyHint = Math.round(clamp(shortSide * 0.22, 76, 100));
       const joyHintDot = Math.round(joyHint * 0.42);
-      const edgeX = isLandscape ? Math.round(clamp(vw * 0.028, 14, 34)) : Math.round(clamp(vw * 0.024, 8, 18));
-      const edgeY = isLandscape ? Math.round(clamp(vh * 0.032, 10, 22)) : Math.round(clamp(vh * 0.022, 12, 24));
-      const svgSize = Math.round(skill * 0.44);
-      const pipW = Math.max(7, Math.round(skill * 0.15));
+      const edgeX = isLandscape ? Math.round(clamp(vw * 0.024, 12, 28)) : Math.round(clamp(vw * 0.024, 8, 16));
+      const edgeY = isLandscape ? Math.round(clamp(vh * 0.026, 8, 18)) : Math.round(clamp(vh * 0.022, 12, 22));
 
       const root = document.documentElement.style;
       root.setProperty('--vv-h', `${vh}px`);
       root.setProperty('--fire-size', `${fire}px`);
       root.setProperty('--fire-knob', `${fireKnob}px`);
-      root.setProperty('--skill-size', `${skill}px`);
+      root.setProperty('--skill-w', `${skillW}px`);
+      root.setProperty('--skill-h', `${skillH}px`);
       root.setProperty('--skill-svg', `${svgSize}px`);
       root.setProperty('--pip-w', `${pipW}px`);
-      root.setProperty('--cluster-size', `${clusterSize}px`);
-      root.setProperty('--arc-size', `${arcSize}px`);
-      root.setProperty('--arc-offset', `${arcOffset}px`);
-      root.setProperty('--w0-r', `${pos[0].r}px`);
-      root.setProperty('--w0-b', `${pos[0].b}px`);
-      root.setProperty('--w1-r', `${pos[1].r}px`);
-      root.setProperty('--w1-b', `${pos[1].b}px`);
-      root.setProperty('--w2-r', `${pos[2].r}px`);
-      root.setProperty('--w2-b', `${pos[2].b}px`);
+      root.setProperty('--btn-gap', `${btnGap}px`);
+      root.setProperty('--stack-gap', `${stackGap}px`);
       root.setProperty('--joy-hint-size', `${joyHint}px`);
       root.setProperty('--joy-hint-dot', `${joyHintDot}px`);
       root.setProperty('--edge-x', `${edgeX}px`);
@@ -176,7 +156,7 @@
         if (e.target.closest('button, input, .overlay, .fire-stick-zone, .weapon-btn, .weapon-dock')) return;
         for (let i = 0; i < e.changedTouches.length; i++) {
           const touch = e.changedTouches[i];
-          if (this.moveTouchId === null && touch.clientX < window.innerWidth * 0.52) {
+          if (this.moveTouchId === null && touch.clientX < window.innerWidth * 0.65) {
             this.moveTouchId = touch.identifier;
             this.moveOriginX = touch.clientX;
             this.moveOriginY = touch.clientY;

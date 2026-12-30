@@ -708,8 +708,8 @@
       const isPhoneLandscape = this.width > this.height && this.height < 540;
       const mw = isPhoneLandscape ? 88 : (this.width < 600 ? 96 : 132);
       const mh = Math.round(mw * (this.arenaH / this.arenaW));
-      const mx = this.width - mw - (isPhoneLandscape ? 16 : 12);
-      const my = isPhoneLandscape ? 46 : (this.width < 600 ? 110 : 62);
+      const mx = isPhoneLandscape ? 14 : (this.width - mw - 12);
+      const my = isPhoneLandscape ? 58 : (this.width < 600 ? 110 : 62);
       const sx = mw / this.arenaW;
       const sy = mh / this.arenaH;
 
