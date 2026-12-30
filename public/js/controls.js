@@ -41,10 +41,85 @@
       this.fireKnob = document.getElementById('fire-knob');
       this.weaponBtns = Array.from(document.querySelectorAll('.weapon-btn'));
 
+      this.updateLayout();
       this.bindEvents();
     }
 
+    // Dynamic viewport-adaptive polar layout (Method 1)
+    updateLayout() {
+      const vv = window.visualViewport;
+      const vw = Math.round(vv ? vv.width : window.innerWidth);
+      const vh = Math.round(vv ? vv.height : window.innerHeight);
+      if (vw <= 0 || vh <= 0) return;
+
+      const shortSide = Math.min(vw, vh);
+      const isLandscape = vw > vh;
+      const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+      const fire = Math.round(isLandscape ? clamp(shortSide * 0.21, 66, 92) : clamp(shortSide * 0.22, 74, 94));
+      const fireKnob = Math.round(fire * 0.70);
+      const skill = Math.round(clamp(fire * 0.61, 44, 58));
+      const gap = Math.round(clamp(shortSide * 0.024, 8, 11));
+      const pad = 6;
+      const fireCenter = pad + fire / 2;
+      const R = fire / 2 + skill / 2 + gap;
+
+      // Exact polar arc coordinates hugging the Fire stick (angles 183°, 135°, 87°)
+      const angles = [183, 135, 87];
+      const pos = angles.map((deg) => {
+        const rad = (deg * Math.PI) / 180;
+        return {
+          r: Math.round(fireCenter - Math.cos(rad) * R - skill / 2),
+          b: Math.round(fireCenter + Math.sin(rad) * R - skill / 2),
+        };
+      });
+
+      const clusterSize = Math.ceil(fireCenter + R + skill / 2 + 8);
+      const arcSize = Math.round(R * 2);
+      const arcOffset = Math.round(fireCenter - R);
+      const joyHint = Math.round(clamp(shortSide * 0.225, 76, 102));
+      const joyHintDot = Math.round(joyHint * 0.42);
+      const edgeX = isLandscape ? Math.round(clamp(vw * 0.028, 14, 34)) : Math.round(clamp(vw * 0.024, 8, 18));
+      const edgeY = isLandscape ? Math.round(clamp(vh * 0.032, 10, 22)) : Math.round(clamp(vh * 0.022, 12, 24));
+      const svgSize = Math.round(skill * 0.44);
+      const pipW = Math.max(7, Math.round(skill * 0.15));
+
+      const root = document.documentElement.style;
+      root.setProperty('--vv-h', `${vh}px`);
+      root.setProperty('--fire-size', `${fire}px`);
+      root.setProperty('--fire-knob', `${fireKnob}px`);
+      root.setProperty('--skill-size', `${skill}px`);
+      root.setProperty('--skill-svg', `${svgSize}px`);
+      root.setProperty('--pip-w', `${pipW}px`);
+      root.setProperty('--cluster-size', `${clusterSize}px`);
+      root.setProperty('--arc-size', `${arcSize}px`);
+      root.setProperty('--arc-offset', `${arcOffset}px`);
+      root.setProperty('--w0-r', `${pos[0].r}px`);
+      root.setProperty('--w0-b', `${pos[0].b}px`);
+      root.setProperty('--w1-r', `${pos[1].r}px`);
+      root.setProperty('--w1-b', `${pos[1].b}px`);
+      root.setProperty('--w2-r', `${pos[2].r}px`);
+      root.setProperty('--w2-b', `${pos[2].b}px`);
+      root.setProperty('--joy-hint-size', `${joyHint}px`);
+      root.setProperty('--joy-hint-dot', `${joyHintDot}px`);
+      root.setProperty('--edge-x', `${edgeX}px`);
+      root.setProperty('--edge-y', `${edgeY}px`);
+    }
+
     bindEvents() {
+      const scheduleLayout = () => {
+        this.updateLayout();
+        setTimeout(() => this.updateLayout(), 120);
+      };
+      window.addEventListener('resize', scheduleLayout);
+      window.addEventListener('orientationchange', scheduleLayout);
+      document.addEventListener('fullscreenchange', scheduleLayout);
+      document.addEventListener('webkitfullscreenchange', scheduleLayout);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', () => this.updateLayout());
+        window.visualViewport.addEventListener('scroll', () => this.updateLayout());
+      }
+
       // Weapon buttons
       this.weaponBtns.forEach((btn) => {
         const select = (e) => {

@@ -54,14 +54,40 @@
   let fireworksRaf = null;
   let intentionalClose = false;
 
-  // Resize handler
-  window.addEventListener('resize', () => {
+  // Resize / VisualViewport / Fullscreen sync handler
+  function handleViewportResize() {
     renderer.resize();
     if (fireworksCanvas && !victoryScreen.classList.contains('hidden')) {
-      fireworksCanvas.width = window.innerWidth;
-      fireworksCanvas.height = window.innerHeight;
+      const vv = window.visualViewport;
+      fireworksCanvas.width = Math.round(vv ? vv.width : window.innerWidth);
+      fireworksCanvas.height = Math.round(vv ? vv.height : window.innerHeight);
     }
-  });
+  }
+  window.addEventListener('resize', handleViewportResize);
+  window.addEventListener('orientationchange', () => setTimeout(handleViewportResize, 120));
+  document.addEventListener('fullscreenchange', handleViewportResize);
+  document.addEventListener('webkitfullscreenchange', handleViewportResize);
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', handleViewportResize);
+  }
+
+  // Auto-enter fullscreen on touch devices to reclaim browser bar height (Method 2)
+  function tryEnterMobileFullscreen() {
+    const isTouchDevice = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || navigator.maxTouchPoints > 0;
+    if (!isTouchDevice) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    const el = document.documentElement;
+    try {
+      if (el.requestFullscreen) {
+        const p = el.requestFullscreen({ navigationUI: 'hide' });
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      } else if (el.webkitRequestFullscreen) {
+        el.webkitRequestFullscreen();
+      }
+    } catch {
+      // Safari iOS doesn't support arbitrary Fullscreen API — falls back cleanly to visualViewport
+    }
+  }
 
   // Mute button
   muteBtn.addEventListener('click', () => {
@@ -74,6 +100,7 @@
   joinForm.addEventListener('submit', (e) => {
     e.preventDefault();
     sound.unlock();
+    tryEnterMobileFullscreen();
     myName = nameInput.value.trim().slice(0, 18);
     if (myName) localStorage.setItem('neon_tank_name', myName);
     joinBtn.disabled = true;

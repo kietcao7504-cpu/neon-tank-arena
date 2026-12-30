@@ -45,9 +45,10 @@
     }
 
     resize() {
+      const vv = window.visualViewport;
       this.dpr = Math.min(window.devicePixelRatio || 1, 2);
-      this.width = window.innerWidth;
-      this.height = window.innerHeight;
+      this.width = Math.round(vv ? vv.width : window.innerWidth);
+      this.height = Math.round(vv ? vv.height : window.innerHeight);
       this.canvas.width = Math.round(this.width * this.dpr);
       this.canvas.height = Math.round(this.height * this.dpr);
       this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
